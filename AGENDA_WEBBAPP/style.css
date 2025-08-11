@@ -1,0 +1,332 @@
+/* Importar fuente futurista Orbitron */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+/* Reset básico */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: linear-gradient(to bottom right, #0f2027, #203a43, #2c5364);
+    color: #f5f5f5;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Encabezado con imagen y capa oscura */
+header {
+    background: url('images/dexter_lab.png') center/cover no-repeat;
+    position: relative;
+    color: #fff;
+    padding: 4rem 1rem;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 0;
+}
+
+header > * {
+    position: relative;
+    z-index: 1;
+}
+
+header h1 {
+    margin-bottom: 0.5rem;
+    font-size: 2.4rem;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+}
+
+header p {
+    font-size: 1rem;
+    font-weight: 300;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.6);
+}
+
+main {
+    flex: 1;
+    max-width: 900px;
+    width: 90%;
+    margin: 2rem auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-gap: 1.5rem;
+}
+
+/* Tarjetas con efecto de cristal y hover */
+.card {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+.card h2 {
+    margin-bottom: 1rem;
+    color: #00e6ff;
+    font-family: 'Orbitron', sans-serif;
+    text-shadow: 0 0 4px rgba(0, 255, 255, 0.7);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+label {
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+input, select {
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 4px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    color: #f5f5f5;
+}
+
+input::placeholder {
+    color: #d0d0d0;
+}
+
+select {
+    color: #f5f5f5;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* Campos de búsqueda */
+input[id^="busqueda-"] {
+    margin-bottom: 0.75rem;
+    width: 100%;
+}
+
+/* Botones principales con efecto 3D */
+button {
+    background: linear-gradient(45deg, #00bcd4, #ff6b6b);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+    background: linear-gradient(45deg, #00d6ed, #ff8ba7);
+}
+
+button:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    padding: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+li:nth-child(even) {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.item-info {
+    flex: 1;
+}
+
+/* Etiqueta que muestra cuántos días faltan */
+.days-badge {
+    display: inline-block;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #fff;
+}
+
+/* Colores según la fecha de entrega */
+li .days-badge { background-color: #2ecc71; }
+li.due-soon .days-badge { background-color: #e67e22; }
+li.due-today .days-badge { background-color: #e74c3c; }
+li.due-past .days-badge { background-color: #c0392b; }
+
+/* Botones dentro de las acciones de cada lista */
+.item-actions button {
+    margin-left: 0.5rem;
+    background: linear-gradient(45deg, #ff6b6b, #ff9a9e);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3), inset 0 -2px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+}
+
+.item-actions button.edit {
+    /* Diferente degradado para el botón de edición */
+    background: linear-gradient(45deg, #ffd54f, #ffe57f);
+    color: #333;
+}
+
+.item-actions button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
+}
+
+.item-actions button:active {
+    transform: translateY(0);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+footer {
+    background: #f1f1f1;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #888;
+}
+
+/* Modo oscuro */
+body.dark-mode {
+    background: linear-gradient(to bottom right, #090a1a, #0e162c, #14213d);
+    color: #e0e6ed;
+}
+
+body.dark-mode footer {
+    background: rgba(0, 0, 0, 0.4);
+    color: #aaa;
+}
+
+body.dark-mode header::before {
+    background: rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .card {
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.dark-mode input, body.dark-mode select {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e0e6ed;
+}
+
+body.dark-mode input::placeholder {
+    color: #a0a7b5;
+}
+
+/* Estilo del botón de modo oscuro */
+.dark-toggle {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    transition: background 0.3s ease, transform 0.2s ease;
+    color: #fff;
+    z-index: 2;
+}
+
+.dark-toggle:hover {
+    transform: scale(1.1);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Diálogo de edición */
+dialog {
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 400px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+dialog::backdrop {
+    background: rgba(0,0,0,0.5);
+}
+
+#edit-form h3 {
+    margin-bottom: 1rem;
+    color: #4a90e2;
+}
+
+#edit-form .dialog-actions {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: flex-end;
+}
+
+#edit-form .dialog-actions button {
+    margin-left: 0.5rem;
+}
+
+/* Animación para elementos recién añadidos */
+@keyframes fadeInSlide {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.new-item {
+    animation: fadeInSlide 0.5s ease-out;
+}

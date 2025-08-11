@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda Académica</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <!-- Encabezado futurista con fondo inspirado en laboratorio -->
+        <h1>Agenda Académica</h1>
+        <p>Organiza tus trabajos y horarios de clases en un solo lugar</p>
+        <!-- Botón de modo oscuro/luminoso -->
+        <button id="toggle-dark" class="dark-toggle" aria-label="Alternar modo claro/oscuro">🌙</button>
+    </header>
+
+    <main>
+        <!-- Formulario para añadir trabajos -->
+        <section id="tareas-section" class="card">
+            <h2>Agregar Trabajo</h2>
+            <form id="tarea-form">
+                <label for="tarea-nombre">Nombre del trabajo:</label>
+                <input type="text" id="tarea-nombre" required>
+
+                <label for="tarea-fecha">Fecha de entrega:</label>
+                <input type="date" id="tarea-fecha" required>
+
+                <button type="submit">Añadir Trabajo</button>
+            </form>
+        </section>
+
+        <!-- Lista de trabajos con buscador -->
+        <section id="lista-tareas-section" class="card">
+            <h2>Trabajos Pendientes</h2>
+            <input type="text" id="busqueda-tareas" placeholder="Buscar trabajo..." aria-label="Buscar trabajo">
+            <ul id="lista-tareas"></ul>
+        </section>
+
+        <!-- Formulario para añadir clases -->
+        <section id="clases-section" class="card">
+            <h2>Agregar Clase</h2>
+            <form id="clase-form">
+                <label for="clase-materia">Materia/Curso:</label>
+                <input type="text" id="clase-materia" required>
+
+                <label for="clase-dia">Día de la semana:</label>
+                <select id="clase-dia" required>
+                    <option value="">Selecciona un día</option>
+                    <option value="Lunes">Lunes</option>
+                    <option value="Martes">Martes</option>
+                    <option value="Miércoles">Miércoles</option>
+                    <option value="Jueves">Jueves</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                    <option value="Domingo">Domingo</option>
+                </select>
+
+                <label for="clase-hora">Horario (por ejemplo 14:00 - 15:30):</label>
+                <input type="text" id="clase-hora" placeholder="HH:MM - HH:MM" required>
+
+                <button type="submit">Añadir Clase</button>
+            </form>
+        </section>
+
+        <!-- Lista de clases con buscador -->
+        <section id="lista-clases-section" class="card">
+            <h2>Horario de Clases</h2>
+            <input type="text" id="busqueda-clases" placeholder="Buscar clase..." aria-label="Buscar clase">
+            <ul id="lista-clases"></ul>
+        </section>
+    </main>
+
+    <!-- Diálogo para editar elementos -->
+    <dialog id="edit-dialog">
+        <form method="dialog" id="edit-form">
+            <h3 id="edit-title">Editar</h3>
+            <div id="edit-content"></div>
+            <div class="dialog-actions">
+                <button type="submit">Guardar</button>
+                <button type="button" id="cancel-edit">Cancelar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <footer>
+        <p>&copy; 2025 Agenda Académica</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
